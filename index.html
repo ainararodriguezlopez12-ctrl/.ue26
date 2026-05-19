@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Europe Adventure</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .game-box {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(8px);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 700px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 15px;
+    }
+
+    select, button {
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        background: #00c6ff;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0072ff;
+    }
+
+    .question {
+        margin-top: 20px;
+        font-size: 20px;
+    }
+
+    .answers button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .score {
+        font-size: 22px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="game-box">
+    <div id="startScreen">
+        <h1 id="title">Cyber Europe Adventure</h1>
+        <p id="description">
+            Viaja por Europa y supera retos de privacidad, IA y seguridad digital.
+        </p>
+
+        <select id="languageSelect">
+            <option value="es">Castellano</option>
+            <option value="ast">Asturianu</option>
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+        </select>
+
+        <br>
+        <button onclick="startGame()">Comenzar</button>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+        <h2 id="city"></h2>
+        <div class="question" id="question"></div>
+        <div class="answers" id="answers"></div>
+    </div>
+
+    <div id="finalScreen" class="hidden">
+        <h1 id="finalTitle"></h1>
+        <p class="score" id="finalScore"></p>
+        <button onclick="location.reload()">Reiniciar</button>
+    </div>
+</div>
+
+<script>
+const gameData = {
+    es: {
+        title: "Cyber Europe Adventure",
+        description: "Viaja por Europa y supera retos de privacidad, IA y seguridad digital.",
+        start: "Comenzar",
+        final: "Juego completado",
+        score: "Tu puntuación final es:",
+        questions: [
+            {
+                city: "Madrid",
+                question: "¿Cuál es la contraseña más segura?",
+                answers: ["123456", "madrid", "P4s$w0rd!2026", "abcdef"],
+                correct: 2
+            },
+            {
+                city: "París",
+                question: "¿Qué dato NO deberías publicar online?",
+                answers: ["Tu comida favorita", "Tu dirección", "Tu película favorita", "Tu mascota"],
+                correct: 1
+            },
+            {
+                city: "Berlín",
+                question: "¿Cómo detectar un deepfake?",
+                answers: ["Mirando detalles raros en la cara", "Por el color", "Nunca se puede", "Solo por el sonido"],
+                correct: 0
+            }
+        ]
+    },
+
+    ast: {
+        title: "Cyber Europe Adventure",
+        description: "Viaxa per Europa y supera retos de privacidá, IA y seguridá dixital.",
+        start: "Entamar",
+        final: "Xuegu completáu",
+        score: "La to puntuación final ye:",
+        questions: [
+            {
+                city: "Madrid",
+                question: "¿Cuál ye la contraseña más segura?",
+                answers: ["123456", "madrid", "P4s$w0rd!2026", "abcdef"],
+                correct: 2
+            },
+            {
+                city: "París",
+                question: "¿Qué datu nun deberíes publicar online?",
+                answers: ["La to comida favorita", "La to direición", "La to película favorita", "La to mascota"],
+                correct: 1
+            },
+            {
+                city: "Berlín",
+                question: "¿Cómo detectar un deepfake?",
+                answers: ["Mirando detalles raros na cara", "Pol color", "Nunca se pue", "Solo pol soníu"],
+                correct: 0
+            }
+        ]
+    },
+
+    de: {
+        title: "Cyber Europe Adventure",
+        description: "Reise durch Europa und löse Aufgaben zu Datenschutz, KI und Cybersicherheit.",
+        start: "Starten",
+        final: "Spiel beendet",
+        score: "Dein Endergebnis ist:",
+        questions: [
+            {
+                city: "Madrid",
+                question: "Welches Passwort ist am sichersten?",
+                answers: ["123456", "madrid", "P4s$w0rd!2026", "abcdef"],
+                correct: 2
+            },
+            {
+                city: "Paris",
+                question: "Welche Daten solltest du NICHT online teilen?",
+                answers: ["Lieblingsessen", "Deine Adresse", "Lieblingsfilm", "Haustier"],
+                correct: 1
+            },
+            {
+                city: "Berlin",
+                question: "Wie erkennt man ein Deepfake?",
+                answers: ["Seltsame Gesichtsdetails prüfen", "An der Farbe", "Es ist unmöglich", "Nur am Ton"],
+                correct: 0
+            }
+        ]
+    },
+
+    en: {
+        title: "Cyber Europe Adventure",
+        description: "Travel across Europe and complete challenges about privacy, AI and cybersecurity.",
+        start: "Start",
+        final: "Game completed",
+        score: "Your final score is:",
+        questions: [
+            {
+                city: "Madrid",
+                question: "Which password is the safest?",
+                answers: ["123456", "madrid", "P4s$w0rd!2026", "abcdef"],
+                correct: 2
+            },
+            {
+                city: "Paris",
+                question: "Which data should you NOT post online?",
+                answers: ["Favorite food", "Your address", "Favorite movie", "Pet name"],
+                correct: 1
+            },
+            {
+                city: "Berlin",
+                question: "How can you detect a deepfake?",
+                answers: ["Looking for strange facial details", "By color", "Impossible to detect", "Only by sound"],
+                correct: 0
+            }
+        ]
+    }
+};
+
+let currentLanguage = "es";
+let currentQuestion = 0;
+let score = 0;
+
+function startGame() {
+    currentLanguage = document.getElementById("languageSelect").value;
+    const lang = gameData[currentLanguage];
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+    const lang = gameData[currentLanguage];
+    const q = lang.questions[currentQuestion];
+
+    document.getElementById("city").innerText = q.city;
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    const lang = gameData[currentLanguage];
+    const q = lang.questions[currentQuestion];
+
+    if(index === q.correct) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion < lang.questions.length) {
+        showQuestion();
+    } else {
+        endGame();
+    }
+}
+
+function endGame() {
+    const lang = gameData[currentLanguage];
+
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
+
+    document.getElementById("finalTitle").innerText = lang.final;
+
+    let level = "";
+
+    if(score === 3) level = "🏆 Experto";
+    else if(score === 2) level = "👍 Intermedio";
+    else level = "🔰 Principiante";
+
+    document.getElementById("finalScore").innerText =
+        `${lang.score} ${score}/3 - ${level}`;
+}
+</script>
+
+</body>
+</html>
